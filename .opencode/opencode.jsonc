@@ -1,0 +1,89 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "mass-coding/xsparkx2flash",
+  "provider": {
+    "mass-coding": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "MASS Coding Plan",
+      "env": ["ASTRONCODE_API_KEY"],
+      "options": {
+        "baseURL": "https://maas-coding-api.cn-huabei-1.xf-yun.com/v2",
+        "thinking": {
+          "type": "disabled"
+        },
+        "timeout": 600000,
+        "chunkTimeout": 120000
+      },
+      "models": {
+        "xsparkx2flash": {
+          "id": "xsparkx2flash",
+          "name": "Spark-X2-Flash",
+          "tool_call": true,
+          "temperature": true,
+          "modalities": {
+            "input": ["text"],
+            "output": ["text"]
+          },
+          "limit": {
+            "context": 256000,
+            "output": 32768
+          }
+        },
+        "xopglm5": {
+          "id": "xopglm5",
+          "name": "GLM-5",
+          "tool_call": true,
+          "temperature": true,
+          "modalities": {
+            "input": ["text"],
+            "output": ["text"]
+          },
+          "limit": {
+            "context": 200000,
+            "output": 32768
+          }
+        },
+        "xopglm51": {
+          "id": "xopglm51",
+          "name": "GLM-5.1",
+          "tool_call": true,
+          "temperature": true,
+          "modalities": {
+            "input": ["text"],
+            "output": ["text"]
+          },
+          "limit": {
+            "context": 200000,
+            "output": 32768
+          }
+        },
+        "astron-code-latest": {
+          "id": "astron-code-latest",
+          "name": "Astron Code Latest / Console Selected",
+          "tool_call": true,
+          "temperature": true,
+          "modalities": {
+            "input": ["text"],
+            "output": ["text"]
+          },
+          "limit": {
+            "context": 200000,
+            "output": 32000
+          }
+        }
+      }
+    }
+  },
+  "permission": {},
+  "references": {
+    "opencode-local": {
+      "path": "~/.local/share/opencode",
+      "description": "Contains opencode logs and data",
+    },
+  },
+  "mcp": {},
+  "tools": {
+    "github-triage": false,
+    "github-pr-search": false,
+  },
+}
